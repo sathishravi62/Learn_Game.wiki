@@ -2,4 +2,4 @@ Thanks to Joey de vries for the wonderful tutorial which helped me to learn grap
 
 https://learnopengl.com
 
-Created an 2D Game in OpenGL. all the required library will be available in this project its self.
+Created an 2D Game in OpenGL. all the required library will be available in the project its self.
