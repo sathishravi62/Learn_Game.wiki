@@ -1,34 +1,34 @@
 First, we define a so called **game class** that contains all relevant render and gameplay code. The idea of such a game class is that it (sort of) organizes your game code while also decoupling all windowing code from the game. This way, you could use the same class in a completely different windowing library (like SDL or SFML for example) without much effort.
 
 The game class hosts an initialization function, an update function, a function to process input and a render function:
-class Game
-{
-    public:
-        // Game state
-        GameState  State;	
-        GLboolean  Keys[1024];
-        GLuint	   Width, Height;
-        // Constructor/Destructor
-        Game(GLuint width, GLuint height);
-        ~Game();
-        // Initialize game state (load all shaders/textures/levels)
-        void Init();
-        // GameLoop
-        void ProcessInput(GLfloat dt);
-        void Update(GLfloat dt);
-        void Render();
-};
+`class Game`
+`{`
+    `public:`
+        `// Game state`
+        `GameState  State;	`
+        `GLboolean  Keys[1024];`
+        `GLuint	   Width, Height;`
+        `// Constructor/Destructor`
+        `Game(GLuint width, GLuint height);`
+        `~Game();`
+        `// Initialize game state (load all shaders/textures/levels)`
+        `void Init();`
+        `// GameLoop`
+        `void ProcessInput(GLfloat dt);`
+        `void Update(GLfloat dt);`
+        `void Render();`
+`};`
 
 The class hosts what you might expect from a game class. We initialize the game by giving a width and height (corresponding to the resolution you want to play the game in) and use the Init function to load shaders, textures and initialize all gameplay state. We can process the input as stored within the Keys array by calling ProcessInput and update all gameplay events (like player/ball movement) in the Update function. Last, we can render the game by calling Render. Note that we split the movement logic from the render logic.
 
 The Game class also hosts a variable called State which is of type **GameState **as defined below:
 
-// Represents the current state of the game
-enum GameState {
-    GAME_ACTIVE,
-    GAME_MENU,
-    GAME_WIN
-}; 
+`// Represents the current state of the game`
+`enum GameState {`
+    `GAME_ACTIVE,`
+    `GAME_MENU,`
+    `GAME_WIN`
+`}; `
 This allows us to keep track of what state the game is currently in. This way we can decide to render and/or process different items based on the current state of the game (we probably render and process diferent items when we're in the game's menu for example).
 
 **Utility**
